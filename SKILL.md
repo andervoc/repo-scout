@@ -16,14 +16,14 @@ If the project is empty and the user gave no description, ask one question: what
 ## 2. Build 3–5 queries
 
 Vary the angle, keep each short (1–3 terms; long phrases return nothing in `gh search repos`): the problem domain, the technique, the stack + domain, a known standard or protocol name, and one synonym.
-Use `topic:` and `language:` qualifiers when the stack is known. Pair an acronym with a domain word (`tuss exam`, not `tuss`), or it matches unrelated projects.
+Use `topic:` and `language:` qualifiers when the stack is known. Pair an acronym with a domain word (`tuss exam`, not `tuss`), or it matches unrelated projects. Add a word in the project's own language/country (`tuss saúde`) when the term is local.
 
 ## 3. Search
 
 With the GitHub CLI (preferred):
 
 ```bash
-gh search repos "<query>" --language <lang> --sort stars --limit 15 \
+gh search repos "<query>" --language <lang> --sort stars --limit 15  # use --sort updated for generic terms, where stars rank noise \
   --json fullName,description,stargazersCount,pushedAt,license,url
 ```
 
