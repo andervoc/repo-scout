@@ -23,7 +23,8 @@ Use `topic:` and `language:` qualifiers when the stack is known. Pair an acronym
 With the GitHub CLI (preferred):
 
 ```bash
-gh search repos "<query>" --language <lang> --sort stars --limit 15  # use --sort updated for generic terms, where stars rank noise \
+# for generic terms use --sort updated: stars rank noise
+gh search repos "<query>" --language <lang> --sort stars --limit 15 \
   --json fullName,description,stargazersCount,pushedAt,license,url
 ```
 
