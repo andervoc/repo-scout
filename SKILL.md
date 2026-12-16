@@ -1,0 +1,48 @@
+---
+name: repo-scout
+description: Finds public GitHub repositories that align with the project the user is building or planning. Use when the user asks for existing projects, prior art, reference implementations, libraries or "has anyone built this?" before or during implementation.
+---
+
+# repo-scout
+
+Find public GitHub repositories worth learning from, reusing or avoiding duplicating.
+
+## 1. Understand the project (don't ask if the files answer it)
+
+Read, in this order, only what exists: `README*`, the manifest (`package.json`, `go.mod`, `pom.xml`, `Cargo.toml`, `pubspec.yaml`, `pyproject.toml`), then the task the user described.
+Write down in 3 lines: **what it does**, **stack/language**, **the specific feature being built now**.
+If the project is empty and the user gave no description, ask one question: what is it for?
+
+## 2. Build 3–5 queries
+
+Vary the angle, keep each short (2–4 terms): the problem domain, the technique, the stack + domain, a known standard or protocol name, and one synonym.
+Use `topic:` and `language:` qualifiers when the stack is known.
+
+## 3. Search
+
+With the GitHub CLI (preferred):
+
+```bash
+gh search repos "<query>" --language <lang> --sort stars --limit 15 \
+  --json fullName,description,stargazersCount,pushedAt,license,url
+```
+
+Without `gh`: `curl -s "https://api.github.com/search/repositories?q=<query>+language:<lang>&sort=stars&per_page=15"` (unauthenticated: 10 requests/min).
+Never send the user's private code, names, or secrets in a query: use only generic domain terms.
+
+## 4. Filter and verify
+
+Drop: forks, archived, no license (unless the user only wants inspiration), last push over 2 years ago (unless it is a stable, finished library).
+For the top ~5 survivors read the README (`gh repo view <owner/repo>`) and confirm they really solve the user's problem, not just share keywords.
+
+## 5. Report
+
+A table, best match first, at most 7 rows: `repo · what it does · stars · last push · license · why it fits / what differs`.
+Then one line each: the best candidate to **reuse**, the best to **learn from**, and whether the idea looks **unsolved** (nothing relevant found: say so, don't pad the list).
+State which queries you ran, so the user can repeat or refine them.
+
+## Rules
+
+- Public repositories only. Respect licenses: say when one (GPL, AGPL, none) restricts reuse.
+- Don't clone, install or run found code unless asked.
+- Don't invent repositories; every row must come from a search result you saw.
