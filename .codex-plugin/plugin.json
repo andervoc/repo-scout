@@ -1,0 +1,17 @@
+{
+  "name": "repo-scout",
+  "version": "1.0.0",
+  "description": "Finds public GitHub repositories that align with the project you are building: prior art, reference implementations, libraries.",
+  "author": { "name": "andervoc", "url": "https://github.com/andervoc" },
+  "homepage": "https://github.com/andervoc/repo-scout",
+  "repository": "https://github.com/andervoc/repo-scout",
+  "license": "MIT",
+  "keywords": ["agent-skill", "github-search", "prior-art"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "repo-scout",
+    "shortDescription": "Find GitHub projects similar to yours",
+    "category": "Productivity",
+    "capabilities": ["Instructions"]
+  }
+}

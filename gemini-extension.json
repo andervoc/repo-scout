@@ -1,0 +1,5 @@
+{
+  "name": "repo-scout",
+  "version": "1.0.0",
+  "description": "Finds public GitHub repositories that align with the project you are building."
+}
