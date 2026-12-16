@@ -10,7 +10,7 @@ Find public GitHub repositories worth learning from, reusing or avoiding duplica
 ## 1. Understand the project (don't ask if the files answer it)
 
 Read, in this order, only what exists: `README*`, the manifest (`package.json`, `go.mod`, `pom.xml`, `Cargo.toml`, `pubspec.yaml`, `pyproject.toml`), then the task the user described.
-Write down in 3 lines: **what it does**, **stack/language**, **the specific feature being built now**.
+Write down: **what it does** (1 line), **stack/language** (1 line), **the feature being built now** (1 line), and a **requirements list** of 3–6 short items the project must cover (e.g. "signed PDF prescriptions", "multi-clinic permissions"). The list feeds the queries and the "covers / missing" column.
 If the project is empty and the user gave no description, ask one question: what is it for?
 
 ## 2. Build 3–5 queries
@@ -45,12 +45,12 @@ Matching is fuzzy: a short or common term returns noise (`PAdES` matched "Spades
 
 First judge the whole result set: if more than half of the hits are off-topic (homework, unrelated meaning of an acronym), the query failed, not the ecosystem. Rewrite it (other terms, topic, language of the country, code search) and search again before reporting.
 
-Drop: forks, archived, last push over 2 years ago (unless it is a stable, finished library). Keep repos without a license but mark them "no license" (not reusable, inspiration only); don't filter them out in the query.
+Drop: forks, archived, last push over 2 years ago (unless it is a stable, finished library). A license shown as "other" or "NOASSERTION": open its `LICENSE` file and summarize in one line what it allows. Open-issue counts mean nothing for a large repo showing 0 (it tracks issues elsewhere): ignore that number then. Keep repos without a license but mark them "no license" (not reusable, inspiration only); don't filter them out in the query.
 For the top ~5 survivors read the README (`gh repo view <owner/repo>`) and confirm they really solve the user's problem, not just share keywords.
 
 ## 5. Report
 
-A table, best match first, at most 7 rows: `repo · what it does · stars · last push · license · can reuse? · why it fits / what differs`.
+A table, best match first, at most 7 rows: `repo · what it does · stars · last push · license · can reuse? · covers / missing (against the requirements list)`.
 "Can reuse?": MIT/Apache/BSD/ISC = yes; GPL/AGPL/other = "study only unless your product is also open source"; no license = "inspiration only".
 Before a **build** verdict, deepen once: at least two more queries from new angles, one of them a code search and one in the project's own language. "Nothing exists" is the riskiest claim; say how many queries backed it.
 End with a verdict in one line: **use** an existing library, **adapt** a project, or **build** from scratch (nothing relevant found: say so, don't pad the list), and name the best repo to reuse and the best to learn from.
@@ -62,6 +62,7 @@ Append the repos you reported (name, verdict, date) to `.repo-scout.md` in the p
 
 ## Rules
 
+- If `gh` answers with a rate-limit error, stop, tell the user, and report what you have as partial; never present an incomplete search as complete.
 - Public repositories only. Respect licenses: say when one (GPL, AGPL, none) restricts reuse.
 - Don't clone, install or run found code unless asked.
 - Don't invent repositories; every row must come from a search result you saw.
