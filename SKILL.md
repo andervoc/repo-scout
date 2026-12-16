@@ -3,7 +3,7 @@ name: repo-scout
 description: Finds public GitHub projects similar to the one you are building. It reads your project to understand what it does, searches GitHub with several different queries, checks each result's license, recent activity and README, and gives you a ranked table that says what you can reuse and whether to use, adapt or build from scratch. Use when the user asks for existing projects, prior art, reference implementations, libraries or "has anyone built this?" before or during implementation.
 ---
 
-# repo-scout
+# GitHub Project Finder: Reuse Before You Build
 
 Find public GitHub repositories worth learning from, reusing or avoiding duplicating.
 
