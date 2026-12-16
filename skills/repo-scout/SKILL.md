@@ -33,6 +33,14 @@ Never send the user's private code, names, or secrets in a query: use only gener
 
 Before searching, if `.repo-scout.md` exists in the project root, read it: skip repos already listed there and say so.
 
+### Searching code (when the question is "how did they solve X?")
+
+```bash
+gh search code "<rare identifier>" --extension <ext> --limit 15 --json repository,path,url
+```
+
+Matching is fuzzy: a short or common term returns noise (`PAdES` matched "Spades"). Use distinctive identifiers, table or function names, file extensions, or `--match path`. Results carry no license or stars: run `gh repo view <owner/repo> --json licenseInfo,stargazerCount,pushedAt` on any repo you recommend, and apply step 4.
+
 ## 4. Filter and verify
 
 Drop: forks, archived, last push over 2 years ago (unless it is a stable, finished library). Keep repos without a license but mark them "no license" (not reusable, inspiration only); don't filter them out in the query.
