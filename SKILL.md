@@ -15,8 +15,8 @@ If the project is empty and the user gave no description, ask one question: what
 
 ## 2. Build 3–5 queries
 
-Vary the angle, keep each short (2–4 terms): the problem domain, the technique, the stack + domain, a known standard or protocol name, and one synonym.
-Use `topic:` and `language:` qualifiers when the stack is known.
+Vary the angle, keep each short (1–3 terms; long phrases return nothing in `gh search repos`): the problem domain, the technique, the stack + domain, a known standard or protocol name, and one synonym.
+Use `topic:` and `language:` qualifiers when the stack is known. Pair an acronym with a domain word (`tuss exam`, not `tuss`), or it matches unrelated projects.
 
 ## 3. Search
 
@@ -32,7 +32,7 @@ Never send the user's private code, names, or secrets in a query: use only gener
 
 ## 4. Filter and verify
 
-Drop: forks, archived, no license (unless the user only wants inspiration), last push over 2 years ago (unless it is a stable, finished library).
+Drop: forks, archived, last push over 2 years ago (unless it is a stable, finished library). Keep repos without a license but mark them "no license" (not reusable, inspiration only); don't filter them out in the query.
 For the top ~5 survivors read the README (`gh repo view <owner/repo>`) and confirm they really solve the user's problem, not just share keywords.
 
 ## 5. Report
