@@ -31,6 +31,8 @@ gh search repos "<query>" --language <lang> --sort stars --limit 15 \
 Without `gh`: `curl -s "https://api.github.com/search/repositories?q=<query>+language:<lang>&sort=stars&per_page=15"` (unauthenticated: 10 requests/min).
 Never send the user's private code, names, or secrets in a query: use only generic domain terms.
 
+Before searching, if `.repo-scout.md` exists in the project root, read it: skip repos already listed there and say so.
+
 ## 4. Filter and verify
 
 Drop: forks, archived, last push over 2 years ago (unless it is a stable, finished library). Keep repos without a license but mark them "no license" (not reusable, inspiration only); don't filter them out in the query.
@@ -38,9 +40,14 @@ For the top ~5 survivors read the README (`gh repo view <owner/repo>`) and confi
 
 ## 5. Report
 
-A table, best match first, at most 7 rows: `repo · what it does · stars · last push · license · why it fits / what differs`.
-Then one line each: the best candidate to **reuse**, the best to **learn from**, and whether the idea looks **unsolved** (nothing relevant found: say so, don't pad the list).
+A table, best match first, at most 7 rows: `repo · what it does · stars · last push · license · can reuse? · why it fits / what differs`.
+"Can reuse?": MIT/Apache/BSD/ISC = yes; GPL/AGPL/other = "study only unless your product is also open source"; no license = "inspiration only".
+End with a verdict in one line: **use** an existing library, **adapt** a project, or **build** from scratch (nothing relevant found: say so, don't pad the list), and name the best repo to reuse and the best to learn from.
 State which queries you ran, so the user can repeat or refine them.
+
+## 6. Remember
+
+Append the repos you reported (name, verdict, date) to `.repo-scout.md` in the project root, creating it if needed. Ask before creating it in a repo that doesn't have one.
 
 ## Rules
 
