@@ -1,0 +1,10 @@
+{
+  "name": "repo-scout",
+  "description": "Finds public GitHub repositories that align with the project you are building: prior art, reference implementations, libraries.",
+  "version": "1.0.0",
+  "author": { "name": "andervoc", "url": "https://github.com/andervoc" },
+  "homepage": "https://github.com/andervoc/repo-scout",
+  "repository": "https://github.com/andervoc/repo-scout",
+  "license": "MIT",
+  "keywords": ["claude-code", "agent-skill", "github-search", "prior-art"]
+}

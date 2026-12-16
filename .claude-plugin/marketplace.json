@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "repo-scout",
+  "description": "Agent skill that searches GitHub for projects similar to yours",
+  "owner": { "name": "andervoc", "url": "https://github.com/andervoc" },
+  "plugins": [
+    {
+      "name": "repo-scout",
+      "description": "Finds public GitHub repositories that align with the project you are building.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/andervoc/repo-scout"
+    }
+  ]
+}
