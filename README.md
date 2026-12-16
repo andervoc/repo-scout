@@ -13,12 +13,12 @@ Claude Code (plugin):
 /plugin install repo-scout@repo-scout
 ```
 
-Claude Code (manual): copy `skills/repo-scout/` to `~/.claude/skills/repo-scout/`.
+Claude Code (manual): copy `SKILL.md` to `~/.claude/skills/repo-scout/SKILL.md`.
 
 Codex: `.codex-plugin/plugin.json` points at `skills/`. Gemini CLI / Qwen Code: `gemini-extension.json` (the CLI auto-discovers `skills/`), e.g. `gemini extensions install https://github.com/andervoc/repo-scout`.
 **These two manifests follow the format other published skills use; I have not run them on those CLIs.**
 
-Any other agent (Cursor, Copilot, Windsurf, ...): paste the body of [`skills/repo-scout/SKILL.md`](skills/repo-scout/SKILL.md) into its rules file (`AGENTS.md`, `.cursor/rules/`, `.github/copilot-instructions.md`). It is plain Markdown; the only tool it uses is `gh` (optional).
+Any other agent (Cursor, Copilot, Windsurf, ...): paste the body of [`SKILL.md`](SKILL.md) into its rules file (`AGENTS.md`, `.cursor/rules/`, `.github/copilot-instructions.md`). It is plain Markdown; the only tool it uses is `gh` (optional).
 
 ## Use
 
